@@ -1,0 +1,60 @@
+"""CS50P Problem Set 8 - Cookie Jar.
+
+A Jar holds a whole number of cookies, up to a fixed capacity.
+Every operation that would leave the jar in an invalid state raises ValueError.
+"""
+
+
+class Jar:
+    def __init__(self, capacity=12):
+        # Capacity must be a non-negative integer (bool is excluded on purpose)
+        if not self._is_count(capacity):
+            raise ValueError("Capacity must be a non-negative integer")
+        self._capacity = capacity
+        self._size = 0  # every jar starts empty
+
+    def __str__(self):
+        # One cookie emoji per cookie currently in the jar
+        return "🍪" * self._size
+
+    def deposit(self, n):
+        """Add n cookies, as long as they fit."""
+        if not self._is_count(n):
+            raise ValueError("Number of cookies must be a non-negative integer")
+        if self._size + n > self._capacity:
+            raise ValueError("Too many cookies: the jar would overflow")
+        self._size += n
+
+    def withdraw(self, n):
+        """Remove n cookies, as long as there are enough."""
+        if not self._is_count(n):
+            raise ValueError("Number of cookies must be a non-negative integer")
+        if n > self._size:
+            raise ValueError("Not enough cookies in the jar")
+        self._size -= n
+
+    # Read-only properties: there are no setters, so callers cannot
+    # bypass the checks above by assigning capacity or size directly.
+    @property
+    def capacity(self):
+        return self._capacity
+
+    @property
+    def size(self):
+        return self._size
+
+    @staticmethod
+    def _is_count(value):
+        """True if value is an int >= 0 (and not a bool)."""
+        return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def main():
+    jar = Jar()
+    jar.deposit(5)
+    jar.withdraw(2)
+    print(jar)  # 🍪🍪🍪
+
+
+if __name__ == "__main__":
+    main()
